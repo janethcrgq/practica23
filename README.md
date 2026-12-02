@@ -1,3 +1,65 @@
+# Práctica 23
+
+## Ejercicio 1
+
+**¿Qué diferencia hay entre un signal y un Observable?**
+
+Un signal siempre tiene un valor y lo lees cuando quieras. Un Observable manda valores con el tiempo y solo funciona si te suscribes.
+
+## Ejercicio 2
+
+**¿Qué problema evita switchMap y qué pasaría con mergeMap?**
+
+switchMap cancela la búsqueda anterior cuando llega una nueva. Con mergeMap todas siguen vivas y una respuesta vieja podría llegar al final y mostrar resultados equivocados.
+
+**¿Qué pasa si se quita catchError y la API se apaga?**
+
+El error rompe el tubo y el buscador deja de funcionar hasta recargar la página.
+
+
+
+# Práctica 22
+
+## Ejercicio 1
+
+**Si el formulario ya valida, ¿por qué también valida el servidor?**
+
+Porque la validación del formulario se puede brincar, por ejemplo desde Postman. El servidor es el que guarda en la base de datos.
+
+**¿Por qué httpResource para leer y HttpClient para crear, editar y eliminar?**
+
+httpResource pide los datos solo al cargar. Crear, editar y eliminar pasan cuando el usuario da clic, y con HttpClient decides cuándo mandarlos.
+
+**¿Qué pasa si se olvida el subscribe()?**
+
+La petición nunca se manda.
+
+## Ejercicio 2
+
+**¿A qué pieza de React corresponden las rutas hijas (children), el interceptor y el guardia?**
+
+Las rutas hijas al Layout con `<Outlet />`, el interceptor al interceptor de Axios y el guardia a una ruta protegida.
+
+**¿Cuándo se ejecuta el guardia y por qué salir() tiene que navegar al login?**
+
+Cuando intentas entrar a una ruta. Si salir() solo borrara la sesión te quedarías en la misma página, por eso manda al login.
+
+## Ejercicio 3
+
+**¿Cómo decide un mismo formulario, con dos rutas, si manda POST o PATCH?**
+
+Con el id: si la URL trae id manda PATCH, si no manda POST.
+
+**¿Por qué el estado del formulario no se puede observar con un computed()?**
+
+Porque computed() solo se entera de cambios en signals, y el formulario reactivo usa Observables.
+
+**¿Qué diferencia hay entre canActivate y canDeactivate, y qué casos no cubre la guarda de salida?**
+
+canActivate revisa antes de entrar y canDeactivate antes de salir. La guarda no cubre cerrar la pestaña, recargar o escribir otra URL.
+
+
+
 # Práctica 21
 
 ## Ejercicio 1
